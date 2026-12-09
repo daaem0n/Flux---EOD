@@ -79,7 +79,14 @@ export const routes: RouteRecordRaw[] = [
         component: () => import('@/views/MyCenterView.vue'),
         meta: { title: 'Moje centrum' },
       },
-      placeholderRoute('processes', 'processes', 'Procesy'),
+      // TODO(RBAC): brak uprawnienia do podglądu definicji procesów w RBAC Matrix
+      // i `@/config/permissions` – po dopisaniu (np. `processes:view`) dodać `meta.permission`.
+      {
+        path: 'processes',
+        name: 'processes' satisfies AppRouteName,
+        component: () => import('@/views/ProcessesView.vue'),
+        meta: { title: 'Procesy' },
+      },
       placeholderRoute('erp-portal', 'erp-portal', 'Portal ERP'),
       placeholderRoute('settings', 'settings', 'Ustawienia'),
       {
